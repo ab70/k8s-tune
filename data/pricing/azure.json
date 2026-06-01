@@ -1,0 +1,8 @@
+{
+  "provider": "azure",
+  "updated": "2025-05-01",
+  "regions": ["eastus", "westeurope", "southeastasia"],
+  "compute": { "cpuPerCoreHour": 0.050 },
+  "memory": { "memPerGbHour": 0.0065 },
+  "storage": { "perGbMonth": 0.11 }
+}

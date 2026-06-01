@@ -1,0 +1,8 @@
+{
+  "provider": "aws",
+  "updated": "2025-05-01",
+  "regions": ["us-east-1", "us-west-2", "eu-west-1", "ap-southeast-1"],
+  "compute": { "cpuPerCoreHour": 0.048 },
+  "memory": { "memPerGbHour": 0.006 },
+  "storage": { "perGbMonth": 0.10 }
+}

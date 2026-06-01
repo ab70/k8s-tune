@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  githubId      String?   @unique
+  email         String    @unique
+  name          String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  sessions      Session[]
+  workspaces    Workspace[]
+  memberships   Member[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Workspace {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  plan      Plan       @default(FREE)
+  ownerId   String
+  owner     User       @relation(fields: [ownerId], references: [id])
+  manifests Manifest[]
+  members   Member[]
+  createdAt DateTime   @default(now())
+}
+
+model Member {
+  workspaceId String
+  userId      String
+  role        Role       @default(VIEWER)
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id])
+  user        User       @relation(fields: [userId], references: [id])
+  @@id([workspaceId, userId])
+}
+
+model Manifest {
+  id          String    @id @default(cuid())
+  name        String
+  content     String    @db.Text
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  tags        String[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+enum Plan { FREE PRO TEAM ENTERPRISE }
+enum Role { OWNER EDITOR VIEWER }

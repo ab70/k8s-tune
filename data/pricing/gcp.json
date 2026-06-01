@@ -1,0 +1,8 @@
+{
+  "provider": "gcp",
+  "updated": "2025-05-01",
+  "regions": ["us-central1", "europe-west1", "asia-southeast1"],
+  "compute": { "cpuPerCoreHour": 0.045 },
+  "memory": { "memPerGbHour": 0.006 },
+  "storage": { "perGbMonth": 0.085 }
+}

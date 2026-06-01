@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "ignoredRules": ["K8S-004"],
+  "rules": [
+    {
+      "id": "ORG-001",
+      "name": "Require team label",
+      "description": "All workloads must have a team label for cost attribution",
+      "severity": "error",
+      "appliesTo": ["Deployment", "StatefulSet"],
+      "check": {
+        "field": "metadata.labels.team",
+        "operator": "exists",
+        "message": "Missing required 'team' label",
+        "suggestion": "Add: metadata.labels.team: <your-team-name>"
+      }
+    },
+    {
+      "id": "ORG-002",
+      "name": "Avoid default namespace",
+      "description": "Use dedicated namespaces in production",
+      "severity": "warning",
+      "appliesTo": ["Deployment", "StatefulSet", "Service"],
+      "check": {
+        "field": "metadata.namespace",
+        "operator": "notEquals",
+        "value": "default",
+        "message": "Resource is in the 'default' namespace — use a dedicated namespace"
+      }
+    },
+    {
+      "id": "ORG-003",
+      "name": "Max replicas cap",
+      "description": "Replicas must not exceed 20 without platform team approval",
+      "severity": "warning",
+      "appliesTo": ["Deployment"],
+      "check": {
+        "field": "spec.replicas",
+        "operator": "lessThan",
+        "value": 21,
+        "message": "Replica count exceeds org limit of 20"
+      }
+    }
+  ]
+}
